@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182d2b"><title>Stillnote — A little room to think</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
+</head>
+<body>
+  <div id="auth-view" class="auth-layout" hidden>
+    <section class="auth-story">
+      <a class="brand brand-light" href="#login" aria-label="Stillnote home"><span class="brand-mark">✳</span> stillnote<span class="brand-dot">.</span></a>
+      <div class="story-copy"><span class="eyebrow light-eyebrow"><span></span> A LITTLE ROOM TO THINK</span><h1>Make space for<br><em>what matters.</em></h1><p>For the ideas, reminders, and little things you don't want to forget.</p></div>
+      <div class="story-bottom"><div class="story-art" aria-hidden="true"><div class="art-paper paper-back"></div><div class="art-paper paper-front"><span>✳</span><i></i><i></i><i></i></div><div class="art-spark">✳</div></div><p>YOUR THOUGHTS, ALL IN ONE PLACE.</p></div>
+    </section>
+    <main class="auth-main"><div class="auth-top">A quieter way to keep track <span>✳</span></div><div class="auth-content">
+      <div class="mobile-brand brand"><span class="brand-mark">✳</span> stillnote<span class="brand-dot">.</span></div>
+      <div class="auth-heading"><span class="eyebrow">YOUR PERSONAL SPACE</span><h2 id="auth-title">Welcome back.</h2><p id="auth-subtitle">Pick up right where you left off.</p></div>
+      <form id="auth-form"><div id="auth-message" class="message" role="alert" hidden></div><label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required><label for="password">Password</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button type="button" id="toggle-password" aria-label="Show password">Show</button></div><p class="form-hint" id="password-hint" hidden>Choose a password you can remember.</p><button class="primary auth-submit" id="auth-submit" type="submit">Sign in</button></form>
+      <p class="auth-switch"><span id="switch-copy">New around here?</span> <a id="switch-link" href="#signup">Create an account</a></p>
+    </div><div class="auth-footer"><span>MADE FOR YOUR EVERYDAY</span><span>© STILLNOTE</span></div></main>
+  </div>
+  <div id="app-view" class="app-layout" hidden>
+    <aside class="sidebar"><a href="#notes" class="brand"><span class="brand-mark">✳</span> stillnote<span class="brand-dot">.</span></a><div class="side-section"><span class="side-label">WORKSPACE</span><div class="side-active"><span class="nav-icon">▤</span> All notes <span id="side-count" class="side-count">0</span></div></div><div class="side-spacer"></div><div class="side-quote"><span>✳</span><p>Good ideas deserve<br>a place to land.</p></div><div class="account"><div id="avatar" class="avatar">S</div><div class="account-info"><strong>Your space</strong><span id="account-email"></span></div><button id="logout" class="logout" title="Sign out" aria-label="Sign out">↪</button></div></aside>
+    <main class="workspace"><header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong>All notes</strong></div><button class="new-button" id="new-note"> <span>＋</span> New note</button></header>
+      <div class="workspace-content"><div class="page-heading"><div><span class="eyebrow"><span class="green-dot"></span> YOUR WORKSPACE</span><h1>All notes<span class="heading-period">.</span></h1><p>A little space for everything on your mind.</p></div><div class="heading-flourish" aria-hidden="true">✳</div></div>
+      <div class="list-toolbar"><div class="list-label">YOUR NOTES <span id="note-count">0</span></div><div class="toolbar-actions"><label class="search"><span aria-hidden="true">⌕</span><span class="sr-only">Search notes</span><input id="search" type="search" placeholder="Search notes..."></label><button id="refresh" class="icon-button" title="Refresh notes" aria-label="Refresh notes">↻</button></div></div>
+      <div id="notes-message" class="message" role="alert" hidden></div><div id="notes-list" class="notes-grid" aria-live="polite"></div><div id="empty-state" class="empty-state" hidden><div class="empty-icon">✳</div><h2 id="empty-title">A fresh page awaits.</h2><p id="empty-copy">Capture your first thought, idea, or little reminder.</p><button id="empty-new" class="primary">＋ &nbsp; Create your first note</button></div>
+      <footer class="workspace-footer"><span>YOUR IDEAS HAVE A HOME HERE.</span><span>TAKE IT ONE NOTE AT A TIME ✳</span></footer></div>
+    </main>
+  </div>
+  <dialog id="note-dialog"><form id="note-form"><div class="dialog-head"><div><span class="eyebrow">A LITTLE SOMETHING NEW</span><h2>Make a note<span class="heading-period">.</span></h2></div><button type="button" id="close-dialog" class="icon-button" aria-label="Close">×</button></div><p class="dialog-intro">Get it out of your head and onto the page.</p><div id="note-message" class="message" role="alert" hidden></div><label for="note-title">Title</label><input id="note-title" maxlength="200" placeholder="Give your note a title" required><label for="note-content">Your note</label><textarea id="note-content" rows="7" placeholder="Start writing..." required></textarea><div class="dialog-actions"><button type="button" id="cancel-note" class="secondary">Cancel</button><button type="submit" id="save-note" class="primary">Save note</button></div></form></dialog>
+</body></html>
