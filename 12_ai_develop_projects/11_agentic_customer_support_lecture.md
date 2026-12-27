@@ -106,6 +106,30 @@ The frontend shows role-specific screens. The real checks happen in `current_use
 
 ### 1.6 How the AI workflows work
 
+
+**What is an AI agent?** An AI agent is a system that understands a goal, decides what actions to take, uses available tools, and adapts its next steps based on the results, within defined boundaries. Unlike a chatbot that only generates a reply, an agentic system can choose a workflow and take a real action.
+
+**Agentic workflow in Helpline (simplified):**
+
+```mermaid
+flowchart TD
+    A["Customer message"] --> B["Gemini + Conversation history"]
+    B --> C{"Understand customer intent"}
+    C -->|General conversation| D["Natural AI reply"]
+    C -->|Company question| E["Retrieve company knowledge using RAG"]
+    E --> F["Generate cited answer"]
+    C -->|Unrelated question| G["Politely redirect"]
+    C -->|Explicit request for human support| H["Classify issue and assess priority"]
+    H --> I["Validate explicit request and create support ticket"]
+    I --> J["Save conversation and display reply"]
+    D --> J
+    F --> J
+    G --> J
+    J -->|Ticket created| K["Human agent claims ticket and takes over"]
+```
+
+The agentic feature is the AI's ability to decide which workflow to use and trigger an actual database action (ticket creation). The backend checks the user's authorization and explicit request before allowing the handoff. Frustration alone does not create a ticket. This is a simplified view of the first AI-handled turn; the detailed diagram below also covers recall, ambiguous requests, the handoff button and existing tickets.
+
 **Live chat: which path does the message take?** Read this diagram top to bottom. Only one branch searches the knowledge base; normal typed handoff and the explicit button have separate paths.
 
 ```mermaid
